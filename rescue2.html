@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>物件レスキュー | 不動産売却の無料相談会</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap');
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: #333;
+            line-height: 1.7;
+            background-color: #f8fafc;
+            word-break: grow-wrap;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+
+        .rescue-card {
+            transition: transform 0.3s ease;
+        }
+
+        .rescue-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .cta-button {
+            background-color: #f59e0b;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #d97706;
+            transform: scale(1.02);
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 4px;
+            background-color: #f59e0b;
+            border-radius: 2px;
+        }
+
+        .keep-all {
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .staff-img {
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+
+        /* カレンダーカスタムスタイル */
+        .date-item.selected {
+            background-color: #1e3a8a;
+            color: white;
+            border-color: #1e3a8a;
+        }
+        .date-item.disabled {
+            background-color: #f3f4f6;
+            color: #9ca3af;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+        .time-item.selected {
+            background-color: #f59e0b;
+            color: white;
+            border-color: #f59e0b;
+        }
+        .time-item.full, .time-item.expired {
+            background-color: #f9fafb;
+            color: #d1d5db;
+            cursor: not-allowed;
+            border-color: #e5e7eb;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fade-in 0.4s ease-out forwards;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .map-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .recommend-badge {
+            background: linear-gradient(45deg, #ef4444, #f59e0b);
+            color: white;
+            font-size: 0.6rem;
+            padding: 2px 10px;
+            border-radius: 9999px;
+            position: absolute;
+            top: -12px;
+            right: 10px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Hero Section -->
+    <header class="hero-gradient text-white py-12 md:py-20 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-sm md:text-xl font-bold mb-3 opacity-90 tracking-wider">一括査定をお試しいただいたあなたへ</p>
+            <h1 class="text-2xl md:text-5xl font-extrabold mb-6 leading-tight">
+                <span class="keep-all">売却迷子を救う！</span><br class="block md:hidden"><span class="keep-all">「物件レスキュー」</span><span class="keep-all">無料相談会</span>
+            </h1>
+            <div class="inline-block bg-white bg-opacity-10 py-3 px-5 rounded-lg md:rounded-full border border-white border-opacity-20 mb-8">
+                <p class="text-xs md:text-xl font-medium leading-relaxed">
+                    <span class="keep-all text-yellow-300">〜耳障りの良い言葉は不要。</span><br class="block md:hidden"><span class="keep-all text-yellow-300 text-sm md:text-xl">プロが忖度なしの</span><span class="keep-all text-yellow-300">「リアル」をお伝えします〜</span>
+                </p>
+            </div>
+            
+            <div class="mt-4">
+                <a href="#reservation-form" class="cta-button text-white text-lg md:text-2xl font-black py-5 px-10 rounded-full shadow-2xl inline-block animate-float">
+                    まずは無料相談を予約する
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1: Empathy -->
+    <section class="py-12 md:py-16 px-4 max-w-4xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-12">
+            <h2 class="text-xl md:text-3xl font-bold text-center mb-10 section-title w-full">
+                <span class="keep-all">こんな「モヤモヤ」を</span><span class="keep-all">抱えていませんか？</span>
+            </h2>
+            
+            <div class="grid gap-4">
+                <div class="flex items-start bg-blue-50 p-4 rounded-xl border border-blue-100">
+                    <span class="text-xl mr-3 mt-1">🏠</span>
+                    <p class="font-medium text-gray-700 leading-snug">他社で売り出しているけれど、何ヶ月も内覧が来ない</p>
+                </div>
+                <div class="flex items-start bg-blue-50 p-4 rounded-xl border border-blue-100">
+                    <span class="text-xl mr-3 mt-1">📉</span>
+                    <p class="font-medium text-gray-700 leading-snug">担当者から「値下げしましょう」としか提案されない</p>
+                </div>
+                <div class="flex items-start bg-blue-50 p-4 rounded-xl border border-blue-100">
+                    <span class="text-xl mr-3 mt-1">🤔</span>
+                    <p class="font-medium text-gray-700 leading-snug">一括査定で価格は分かったが、本当に「今」売るべきか迷っている</p>
+                </div>
+                <div class="flex items-start bg-blue-50 p-4 rounded-xl border border-blue-100">
+                    <span class="text-xl mr-3 mt-1">🍂</span>
+                    <p class="font-medium text-gray-700 leading-snug">「いつか売ろう」と思ったまま、空き家や土地を放置している</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Solutions -->
+    <section class="py-12 md:py-20 px-4 bg-blue-900 text-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-4xl font-bold mb-4 leading-tight">
+                    <span class="keep-all">そのお悩み、私たちが</span><br class="block md:hidden"><span class="keep-all">「レスキュー」します！</span>
+                </h2>
+                <p class="opacity-80 text-sm md:text-lg text-blue-100">客観的なデータに基づき、プロが2つの視点から<br class="block md:hidden">最適なアドバイスを提供します。</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Rescue 1 -->
+                <div class="bg-white text-gray-800 rounded-2xl p-6 md:p-10 rescue-card shadow-2xl border-t-8 border-yellow-500 flex flex-col h-full">
+                    <div class="bg-yellow-100 text-yellow-700 font-bold text-xs px-3 py-1 rounded inline-block mb-4 w-max">レスキュー 1</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-4 text-blue-900 leading-tight">
+                        すでに他社で売出し中の方へ<br>
+                        <span class="text-lg md:text-xl text-blue-700 font-bold">【セカンドオピニオン査定】</span>
+                    </h3>
+                    <p class="font-bold text-red-600 mb-6 border-b-2 border-red-100 pb-2">「売れない」理由を徹底解剖！</p>
+                    <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-6">
+                        媒介契約を取るためだけの「高値査定」は意味がありません。周辺の成約データや競合物件の動きから、現在の市況で「確実に売れるリアルな価格」をズバリ提示. 第三者の視点で正直にお伝えします。
+                    </p>
+                </div>
+
+                <!-- Rescue 2 -->
+                <div class="bg-white text-gray-800 rounded-2xl p-6 md:p-10 rescue-card shadow-2xl border-t-8 border-yellow-500 flex flex-col h-full">
+                    <div class="bg-yellow-100 text-yellow-700 font-bold text-xs px-3 py-1 rounded inline-block mb-4 w-max">レスキュー 2</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-4 text-blue-900 leading-tight">
+                        「いつか売ろう」と放置中の方へ<br>
+                        <span class="text-lg md:text-xl text-blue-700 font-bold">【売り時ズバリ診断】</span>
+                    </h3>
+                    <p class="font-bold text-red-600 mb-6 border-b-2 border-red-100 pb-2">資産価値の「賞味期限」チェック！</p>
+                    <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-6">
+                        「とりあえずキープ」が一番のリスクになることも。最新の市況データ、金利動向、建物の経年劣化シミュレーションから「今売るべきか、待つべきか」をジャッジ. ベストタイミングをご提案します。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Consultation Style -->
+    <section class="py-12 md:py-20 px-4 bg-white text-center">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold mb-12 section-title w-full">選べる2つの相談スタイル</h2>
+            <div class="grid md:grid-cols-2 gap-8 text-left">
+                <!-- Style 1 -->
+                <div class="bg-gray-50 rounded-3xl p-8 border-2 border-gray-100 relative shadow-sm">
+                    <div class="bg-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-sm mb-6">🏢</div>
+                    <h3 class="text-xl font-black text-blue-900 mb-4">店舗・事務所でじっくり相談</h3>
+                    <ul class="space-y-3 text-sm text-gray-600 mb-6">
+                        <li class="flex items-start"><span class="text-blue-500 mr-2 font-bold">・</span>モニターで最新の成約データを比較できる</li>
+                        <li class="flex items-start"><span class="text-blue-500 mr-2 font-bold">・</span>落ち着いた環境で複雑な悩みも話しやすい</li>
+                        <li class="flex items-start"><span class="text-blue-500 mr-2 font-bold">・</span>売却費用の計算もその場で可能</li>
+                    </ul>
+                    <p class="text-xs text-gray-400 italic">※大阪市旭区の店舗にて承ります</p>
+                </div>
+
+                <!-- Style 2 -->
+                <div class="bg-blue-50 rounded-3xl p-8 border-2 border-blue-200 relative shadow-lg">
+                    <div class="recommend-badge animate-pulse">人気・おすすめ！</div>
+                    <div class="bg-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-sm mb-6">🔍</div>
+                    <h3 class="text-xl font-black text-blue-900 mb-4">現地確認しながらのしっかり相談</h3>
+                    <ul class="space-y-3 text-sm text-gray-700 mb-6 font-medium">
+                        <li class="flex items-start"><span class="text-red-500 mr-2 font-bold">・</span>物件の状態をプロが直接見て判断</li>
+                        <li class="flex items-start"><span class="text-red-500 mr-2 font-bold">・</span>その場で「売れるための具体策」を伝授</li>
+                        <li class="flex items-start"><span class="text-red-500 mr-2 font-bold">・</span>周辺環境を含めたリアルな診断が可能</li>
+                    </ul>
+                    <p class="text-xs text-blue-600 font-bold">
+                        ★現状把握を最優先したい方に選ばれています
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Voice Section -->
+    <section class="py-12 md:py-16 px-4 bg-gray-50 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold mb-10 section-title w-full">ご利用いただいた方の声</h2>
+            <div class="grid md:grid-cols-2 gap-6 text-left">
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                    <p class="text-xs text-blue-600 font-bold mb-2">旭区在住・M様（60代・男性）</p>
+                    <p class="text-sm font-bold text-gray-800 mb-2">「他社で半年売れなかった物件が1ヶ月で成約」</p>
+                    <p class="text-xs text-gray-600 leading-relaxed italic">「レスキュー相談で内覧が来ない理由をデータで示され納得. 戦略を変えてからすぐに決まりました。最初から相談すればよかったです。」</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                    <p class="text-xs text-blue-600 font-bold mb-2">大阪市内在住・S様（40代・女性）</p>
+                    <p class="text-sm font-bold text-gray-800 mb-2">「空き家の放置リスクが明確になりました」</p>
+                    <p class="text-xs text-gray-600 leading-relaxed italic">「いつか売ればいい、と放置していた実家の資産価値をシミュレーションしてもらい、売り時を確信. 肩の荷が下りました。」</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Introduction Section -->
+    <section class="py-12 md:py-16 px-4 bg-white text-center">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold mb-10 section-title">私たちが担当します！</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-blue-500 text-center">
+                    <img src="https://cdn.img-asp.jp/staff/250172_1_0_0_3.jpg?t=1760063940" alt="土田 那月" class="staff-img w-32 rounded-full mx-auto mb-4 border-4 border-blue-100 shadow-sm">
+                    <h3 class="text-lg font-bold text-gray-800 mb-1">土田 那月</h3>
+                    <p class="text-[10px] text-gray-400 mb-4 tracking-tighter">（ツチダ ナツキ）</p>
+                    <p class="text-xs text-gray-600 leading-relaxed mb-3 text-left">この業界で7年のキャリアを積んできました。接客業で培った「聴く力」を大切に、お客様の不安や想いに寄り添った納得感のある売却プランをご提案いたします。</p>
+                    <p class="text-[10px] text-gray-400 font-bold">趣味：猫と遊ぶこと 🐱</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-blue-500 text-center">
+                    <img src="https://cdn.img-asp.jp/staff/261232_1_0_0_3.jpg?t=1761532931" alt="新井 智之" class="staff-img w-32 rounded-full mx-auto mb-4 border-4 border-blue-100 shadow-sm">
+                    <h3 class="text-lg font-bold text-gray-800 mb-1">新井 智之</h3>
+                    <p class="text-[10px] text-gray-400 mb-4 tracking-tighter">（アライ トモユキ）</p>
+                    <p class="text-xs text-gray-600 leading-relaxed mb-3 text-left">不動産のプロとして歩み始めて8年. これまでの豊富な現場経験に基づいた客観的な分析で、市場の動きを捉えた説得力のある売却戦略をご提示します。</p>
+                    <p class="text-[10px] text-gray-400 font-bold">趣味：ゴルフ・サウナ ⛳</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-blue-500 text-center">
+                    <img src="https://cdn.img-asp.jp/staff/278017_1_0_0_3.jpg?t=1761533276" alt="佐久間 結衣子" class="staff-img w-32 rounded-full mx-auto mb-4 border-4 border-blue-100 shadow-sm">
+                    <h3 class="text-lg font-bold text-gray-800 mb-1">佐久間 結衣子</h3>
+                    <p class="text-[10px] text-gray-400 mb-4 tracking-tighter">（サクマ ユイコ）</p>
+                    <p class="text-xs text-gray-600 leading-relaxed mb-3 text-left">業界に飛び込み、今年で4年目を迎えます。若手ならではのフットワークと丁寧な誠実さをモットーに、お客様の「どうしよう」を解決するお手伝いを全力でさせていただきます。</p>
+                    <p class="text-[10px] text-gray-400 font-bold">趣味：スポーツ観戦・旅行 ✈️</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview & Map -->
+    <section class="pt-12 md:pt-16 pb-6 px-4 bg-gray-50 text-left">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-10 section-title w-full">開催概要・アクセス</h2>
+            <div class="bg-white rounded-2xl p-5 md:p-10 border border-gray-100 shadow-sm overflow-hidden text-left">
+                <dl class="text-sm md:text-base">
+                    <div class="flex flex-col md:flex-row py-4 border-b border-gray-200">
+                        <dt class="font-bold text-blue-900 w-full md:w-40 mb-2 md:mb-0">日程</dt>
+                        <dd class="text-gray-700">3月19日（木）〜 3月29日（日）<br><span class="text-xs text-blue-600 font-bold text-left">10:00 〜 18:00（最終枠 17:00〜）</span><br><span class="text-xs text-red-500 font-bold text-left">※火曜日・水曜日は定休日となります</span></dd>
+                    </div>
+                    <div class="flex flex-col md:flex-row py-4 border-b border-gray-200">
+                        <dt class="font-bold text-blue-900 w-full md:w-40 mb-2 md:mb-0">店舗所在地</dt>
+                        <dd class="text-gray-700">〒535-0022 大阪府大阪市旭区新森６丁目3-25 エクセレント新森1階</dd>
+                    </div>
+                </dl>
+                <div class="mt-6 rounded-xl overflow-hidden border border-gray-200 map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3279.167812239414!2d135.5492476762334!3d34.7261546816439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6000e1673322d733%3A0x6b8761159858591a!2z44CSNTM1LTAwMjIg5aSn6Ziq5bqc5aSn6Ziq5biC5pet5Yy65paw5qOu77yW5LiB55uu77yT4oiS77yS77yV!5e0!3m2!1sja!2sjp!4v1710000000000!5m2!1sja!2sjp" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-12 md:py-16 px-4 bg-white text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold mb-10 section-title w-full">よくあるご質問</h2>
+            <div class="space-y-4 text-sm text-left">
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                    <p class="font-bold text-blue-900 mb-2">Q. 本当に費用はかかりませんか？</p>
+                    <p class="text-gray-600 leading-relaxed">A. はい、相談会はすべて無料です。成約した場合でも相談料などは一切いただきませんのでご安心ください。</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                    <p class="font-bold text-blue-900 mb-2">Q. 相談にかかる時間はどのくらいですか？</p>
+                    <p class="text-gray-600 leading-relaxed">A. 目安として1時間程度です. お客様のご都合に合わせて柔軟に調整可能です。</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                    <p class="font-bold text-blue-900 mb-2">Q. 当日の売却契約は必須ですか？</p>
+                    <p class="text-gray-600 leading-relaxed">A. 全く必要ありません。強引な勧誘も一切おこないませんので、情報収集の場としてご活用ください。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section id="reservation-form" class="pb-16 px-4 bg-white scroll-mt-20">
+        <div class="max-w-2xl mx-auto text-left">
+            <div class="bg-blue-50 border-2 border-blue-100 rounded-3xl p-6 md:p-10 shadow-lg text-left">
+                <div class="text-center mb-8">
+                    <h2 class="text-xl md:text-2xl font-bold text-blue-900 mb-2">無料相談を予約する</h2>
+                    <p class="text-sm text-gray-600">＼ 24時間受付中 ／</p>
+                </div>
+
+                <form action="https://formspree.io/f/xjgawdzz" method="POST" class="space-y-6">
+                    <!-- Step 1: Calendar -->
+                    <div class="bg-white p-4 rounded-xl border border-blue-200 shadow-inner">
+                        <label class="block text-sm font-bold text-blue-900 mb-4 text-left">希望の日程を選択してください <span class="text-red-500 text-xs font-bold">必須</span></label>
+                        <div class="grid grid-cols-4 md:grid-cols-4 gap-2 mb-6 text-center" id="date-picker"></div>
+                        <div id="time-picker-container" class="hidden animate-fade-in text-center">
+                            <label class="block text-sm font-bold text-blue-900 mb-3 border-t pt-4 text-left">希望の時間帯を選択してください</label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center" id="time-picker"></div>
+                        </div>
+                        <input type="hidden" name="preferred_date" id="selected-date-input" required>
+                        <input type="hidden" name="preferred_time" id="selected-time-input" required>
+                        <input type="hidden" name="preferred_slot_combined" id="combined-slot-input">
+                    </div>
+
+                    <!-- Name -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1 text-left">お名前 <span class="text-red-500 text-xs font-bold">必須</span></label>
+                        <input type="text" name="name" required placeholder="例：山田 太郎" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 text-sm">
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1 text-left">メールアドレス <span class="text-red-500 text-xs font-bold">必須</span></label>
+                            <input type="email" name="_replyto" required placeholder="example@mail.com" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1 text-left">電話番号 <span class="text-red-500 text-xs font-bold">必須</span></label>
+                            <input type="tel" name="phone" required placeholder="090-0000-0000" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Consultation Type -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1 text-left">ご希望の相談形式 <span class="text-red-500 text-xs font-bold">必須</span></label>
+                        <select name="type" required class="w-full px-4 py-3 rounded-lg border border-blue-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 text-sm bg-white font-bold text-left">
+                            <option value="" disabled selected>選択してください</option>
+                            <option value="visit_home">現地訪問でしっかり相談（おすすめ！）</option>
+                            <option value="visit_store">事務所・店舗でじっくり相談</option>
+                        </select>
+                    </div>
+
+                    <!-- Property Address -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1 text-left">査定物件の住所 <span class="text-red-500 text-xs font-bold">必須</span></label>
+                        <input type="text" name="address" required placeholder="例：大阪府大阪市旭区... 番地・建物名までご記入ください" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 text-sm">
+                    </div>
+
+                    <!-- Message -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1 text-left">ご相談内容（任意）</label>
+                        <textarea name="message" rows="3" placeholder="現在の状況や、特に聞きたいことなど自由にご記入ください" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 text-sm"></textarea>
+                    </div>
+
+                    <input type="hidden" name="_subject" value="物件レスキュー無料相談会 予約申込">
+
+                    <div class="pt-4 text-center">
+                        <button type="submit" id="submit-btn" class="cta-button w-full text-white text-lg md:text-xl font-black py-4 px-8 rounded-full shadow-xl tracking-widest opacity-50 cursor-not-allowed" disabled>
+                            日時を選んで予約する
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-8 px-4 text-center text-xs">
+        <p>© 2024 不動産物件レスキュー 事務局</p>
+    </footer>
+
+    <script>
+        const datePicker = document.getElementById('date-picker');
+        const timePicker = document.getElementById('time-picker');
+        const timePickerContainer = document.getElementById('time-picker-container');
+        const selectedDateInput = document.getElementById('selected-date-input');
+        const selectedTimeInput = document.getElementById('selected-time-input');
+        const combinedSlotInput = document.getElementById('combined-slot-input');
+        const submitBtn = document.getElementById('submit-btn');
+
+        const schedule = [
+            { year: 2026, month: 3, date: 19, label_date: '3/19', day: '木' },
+            { year: 2026, month: 3, date: 20, label_date: '3/20', day: '金', label: '祝' },
+            { year: 2026, month: 3, date: 21, label_date: '3/21', day: '土' },
+            { year: 2026, month: 3, date: 22, label_date: '3/22', day: '日' },
+            { year: 2026, month: 3, date: 23, label_date: '3/23', day: '月' },
+            { year: 2026, month: 3, date: 26, label_date: '3/26', day: '木' },
+            { year: 2026, month: 3, date: 27, label_date: '3/27', day: '金' },
+            { year: 2026, month: 3, date: 28, label_date: '3/28', day: '土' },
+            { year: 2026, month: 3, date: 29, label_date: '3/29', day: '日' }
+        ];
+
+        const times = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+
+        schedule.forEach(item => {
+            const btn = document.createElement('div');
+            btn.className = `date-item border rounded-xl p-2 cursor-pointer text-center transition-all hover:border-blue-500 hover:bg-blue-50 bg-white shadow-sm`;
+            let dayColor = 'text-gray-500';
+            if(item.day === '土') dayColor = 'text-blue-600';
+            if(item.day === '日' || item.label) dayColor = 'text-red-600';
+            btn.innerHTML = `<div class="text-[10px] font-bold ${dayColor}">${item.day}${item.label ? '・'+item.label : ''}</div><div class="text-sm font-black">${item.label_date}</div>`;
+            btn.onclick = () => selectDate(item, btn);
+            datePicker.appendChild(btn);
+        });
+
+        let currentSelectedItem = null;
+
+        function selectDate(item, element) {
+            document.querySelectorAll('.date-item').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            currentSelectedItem = item;
+            selectedDateInput.value = `${item.label_date}(${item.day})`;
+            selectedTimeInput.value = ''; 
+            timePickerContainer.classList.remove('hidden');
+            generateTimeSlots();
+            updateSubmitStatus();
+        }
+
+        function generateTimeSlots() {
+            timePicker.innerHTML = '';
+            if (!currentSelectedItem) return;
+            const now = new Date();
+            const selectedDateLabel = selectedDateInput.value;
+            
+            times.forEach(time => {
+                // Check for full slots:
+                // 3/19: 10:00, 11:00, 12:00
+                // 3/20: 10:00, 11:00, 12:00
+                // 3/23: 14:00, 15:00, 16:00, 17:00
+                const isFull = (
+                    (selectedDateLabel === '3/19(木)' && ['10:00', '11:00', '12:00'].includes(time)) ||
+                    (selectedDateLabel === '3/20(金)' && ['10:00', '11:00', '12:00'].includes(time)) ||
+                    (selectedDateLabel === '3/23(月)' && ['14:00', '15:00', '16:00', '17:00'].includes(time))
+                );
+
+                const [hour, minute] = time.split(':');
+                const slotTime = new Date(currentSelectedItem.year, currentSelectedItem.month - 1, currentSelectedItem.date, parseInt(hour), parseInt(minute));
+                const isExpired = (slotTime - now) / (1000 * 60 * 60) < 2;
+                
+                const btn = document.createElement('div');
+                if (isExpired) {
+                    btn.className = `time-item expired border rounded-lg py-2 text-center text-sm font-bold bg-gray-50 opacity-60`;
+                    btn.innerHTML = `${time}〜<br><span class="text-[10px]">予約終了</span>`;
+                } else if (isFull) {
+                    btn.className = `time-item full border rounded-lg py-2 text-center text-sm font-bold bg-gray-50 opacity-60`;
+                    btn.innerHTML = `${time}〜<br><span class="text-[10px]">満席</span>`;
+                } else {
+                    btn.className = `time-item border rounded-lg py-2 text-center text-sm font-bold cursor-pointer hover:bg-blue-50 hover:border-blue-500 bg-white shadow-sm`;
+                    btn.textContent = `${time}〜`;
+                    btn.onclick = () => selectTime(time, btn);
+                }
+                timePicker.appendChild(btn);
+            });
+        }
+
+        function selectTime(time, element) {
+            document.querySelectorAll('.time-item').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedTimeInput.value = time;
+            combinedSlotInput.value = `${selectedDateInput.value} ${time}〜`;
+            updateSubmitStatus();
+        }
+
+        function updateSubmitStatus() {
+            if (selectedDateInput.value && selectedTimeInput.value) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                submitBtn.textContent = 'この内容で予約する';
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                submitBtn.textContent = '日時を選んで予約する';
+            }
+        }
+    </script>
+</body>
+</html>
